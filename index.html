@@ -923,7 +923,7 @@ tr.meta-row:hover td{background:#F4F6FC}
     <button type="button" class="tab" role="tab" id="tab-os" aria-controls="painel-os" aria-selected="true">Ficha de atendimento</button>
     <button type="button" class="tab" role="tab" id="tab-cat" aria-controls="painel-cat" aria-selected="false">Catálogo</button>
     <button type="button" class="tab" role="tab" id="tab-env" aria-controls="painel-env" aria-selected="false">Fichas enviadas</button>
-    <button type="button" class="tab" role="tab" id="tab-pend" aria-controls="painel-pend" aria-selected="false">Pendências<span class="tab-badge" id="pendBadge" hidden></span></button>
+    <button type="button" class="tab" role="tab" id="tab-pend" aria-controls="painel-pend" aria-selected="false" hidden>Pendências<span class="tab-badge" id="pendBadge" hidden></span></button>
     <button type="button" class="tab" role="tab" id="tab-cad" aria-controls="painel-cad" aria-selected="false">Cadastros</button>
   </div>
 
@@ -1088,7 +1088,7 @@ tr.meta-row:hover td{background:#F4F6FC}
             <p class="par-status" id="formasStatus"></p>
           </div>
 
-          <span class="dica-pag">Pode marcar mais de uma forma: aparece um campo para o valor de cada uma. Ainda não definido? Pode enviar em branco, que a ficha fica na aba <b>Pendências</b> até o pagamento ser informado.</span>
+          <span class="dica-pag">Pode marcar mais de uma forma: aparece um campo para o valor de cada uma. Ainda não definido? Pode enviar em branco.</span>
         </div>
         <label class="f s4" id="campoParcelas"><span class="f-label">Parcelas</span><select name="parcelas" id="selParcelas"></select></label>
         <label class="f s4"><span class="f-label">Vencimento da 1ª</span><input class="data" name="vencimento" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" autocomplete="off"></label>
@@ -1436,7 +1436,7 @@ var EMPRESA = {
    continua saindo com este nome (a planilha numera e separa as fichas por ele). */
 var UNIDADE = "Boa Vista";
 
-var ENVIO_URL  = "";   // cole aqui a URL /exec do Apps Script da Orsolu
+var ENVIO_URL  = "https://script.google.com/macros/s/AKfycbw8fpUiB3icfHUxRbjC1YAWh31sQwp6xKXFQCzyoO7HMLccVgCI6pvWashjJDpDjHde/exec";   // cole aqui a URL /exec do Apps Script da Orsolu
 var ENVIO_PARA = "";   // só para exibir na tela; o destino real fica no Apps Script
 
 /* Campos que precisam estar preenchidos para a ficha poder ser enviada.
@@ -3582,7 +3582,7 @@ var SENHA_CADASTROS_HASH = "826b976b7e34758780a0ce80a41f2566dd29ff65b37dc0e0560c
       else if(el.tagName==="SELECT") el.value="";
       else el.value="";
     });
-    fichaAgente=""; fichaCapela=""; fichaUF=""; fichaCidade="";
+    fichaAgente=""; fichaCapela=""; fichaUF="RR"; fichaCidade="Boa Vista";
     lanc={}; livres=[]; planos=[]; selParcelas.value="1";
     formasOS.limpar();
     blocoDesconto.hidden=true; document.getElementById("btnDesconto").hidden=false; descValor.value="";
@@ -4382,7 +4382,7 @@ var SENHA_CADASTROS_HASH = "826b976b7e34758780a0ce80a41f2566dd29ff65b37dc0e0560c
       if(j && j.ok===false) throw new Error(j.erro||"O servidor recusou o envio.");
       var semPag = !String(dados.campos.pagamento||"").trim();
       aviso("Ficha de atendimento enviada" + (ENVIO_PARA ? " para "+ENVIO_PARA : "") + "."
-            + (semPag ? " Sem forma de pagamento: ficou na aba Pendências." : "")
+            + (semPag ? " Enviada sem forma de pagamento." : "")
             + (desenhou ? "" : " O PDF foi na versão simples, sem cores."), desenhou ? "ok" : "erro");
       if(semPag && typeof pendCarregar==="function") pendCarregar();
     })
